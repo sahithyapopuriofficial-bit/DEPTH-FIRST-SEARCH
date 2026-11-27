@@ -1,7 +1,7 @@
 # BREADTH-FIRST-SEARCH
 <h1>ExpNo 3 : Implement Breadth First Search Traversal of a Graph</h1> 
-<h3>Name:  </h3>
-<h3>Register Number: </h3>
+<h3>Name: POPURI SAHITHYA  </h3>
+<h3>Register Number: 212225240106 </h3>
 <H3>Aim:</H3>
 <p>To Implement Breadth First Search Traversal of a Graph using Python 3.</p>
 <h3>Theory:</h3>
@@ -69,6 +69,40 @@ Now, Queue becomes empty, So, terminate these process of iteration.
 </ol>
 
 <hr>
+
+## PROGRAM/CODE:
+```
+from collections import deque
+
+n, e = map(int, input().split())
+
+graph = {}
+
+for i in range(e):
+    u, v = input().split()
+    graph.setdefault(u, []).append(v)
+    graph.setdefault(v, []).append(u)
+
+start = list(graph.keys())[0]
+
+visited = set()
+queue = deque([start])
+result = []
+
+visited.add(start)
+
+while queue:
+    node = queue.popleft()
+    result.append(node)
+
+    for neighbor in graph[node]:
+        if neighbor not in visited:
+            visited.add(neighbor)
+            queue.append(neighbor)
+
+print(result)
+```
+
 <h3>Sample Input</h3>
 <hr>
 7 9 <BR>
@@ -85,6 +119,9 @@ G F <BR>
 <h3>Sample Output</h3>
 <hr>
 ['A', 'B', 'C', 'F', 'E', 'D', 'G']
+
+## OUTPUT:
+<img width="402" height="265" alt="image" src="https://github.com/user-attachments/assets/dcce20d2-3df3-4c30-85e0-6fcf0445ba24" />
 
 <hr>
 
@@ -103,6 +140,10 @@ G F <BR>
 <hr>
 ['0', '1', '2', '3', '4']
 <hr>
+
+## OUTPUT:
+<img width="360" height="193" alt="image" src="https://github.com/user-attachments/assets/12d9bf9e-906d-4703-b4ea-fd62c7ef6419" />
+
 <h3>Result:</h3>
 <hr>
 <p>Thus,a Graph was constructed and implementation of Breadth First Search for the same graph was done successfully.</p>
